@@ -105,6 +105,10 @@ Open **http://localhost:5173** — the home page should show **API ✅** and **S
 | Type | Name | Description |
 |---|---|---|
 | REST | `GET /api/health` | Server health check |
+| REST | `POST /api/auth/register` | Create a host account and log in (sets httpOnly cookie) |
+| REST | `POST /api/auth/login` | Log in with email + password (sets httpOnly cookie) |
+| REST | `POST /api/auth/logout` | Log out (clears the cookie) |
+| REST | `GET /api/auth/me` | 🔒 Return the logged-in host |
 | Socket (client → server) | `room:join` | Join a room by code, e.g. `"XK42"` (with acknowledgement) |
 | Socket (server → client) | `room:presence` | Live participant count for a room |
 
