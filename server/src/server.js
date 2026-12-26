@@ -2,18 +2,20 @@ import { env } from './config/env.js'; // FIRST: check settings before anything 
 import http from 'node:http';
 import app from './app.js';
 import { connectDB } from './config/db.js';
+import { initSocket } from './sockets/index.js';
 
-// Create the HTTP server ourselves so Socket.io can attach to it in Step 7
+// One HTTP server shared by Express (REST) and Socket.io (real-time)
 const server = http.createServer(app);
+initSocket(server);
 
 const start = async () => {
   try {
     // 1. Connect to MongoDB first
     await connectDB();
 
-    // 2. Only then start accepting requests
+    // 2. Only then start accepting requests and socket connections
     server.listen(env.PORT, () => {
-      console.log(`🚀 PulseRoom API running at http://localhost:${env.PORT} (${env.NODE_ENV})`);
+      console.log(`🚀 PulseRoom API + Socket.io running at http://localhost:${env.PORT} (${env.NODE_ENV})`);
     });
   } catch (err) {
     console.error('❌ Failed to start server:', err.message);
