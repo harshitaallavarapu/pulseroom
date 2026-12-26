@@ -1,15 +1,8 @@
 import mongoose from 'mongoose';
+import { env } from './env.js';
 
 export const connectDB = async () => {
-  const uri = process.env.MONGODB_URI;
-
-  // Fail early with a clear message if .env is missing the value
-  if (!uri) {
-    throw new Error('MONGODB_URI is missing. Add it to server/.env');
-  }
-
-  await mongoose.connect(uri);
-
+  await mongoose.connect(env.MONGODB_URI);
   console.log(`🍃 MongoDB connected → database: "${mongoose.connection.name}"`);
 };
 
