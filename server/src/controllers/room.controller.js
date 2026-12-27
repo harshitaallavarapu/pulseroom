@@ -5,6 +5,7 @@ import {
   deleteRoom,
   getRoomByCode,
 } from '../services/room.service.js';
+import { getIO, channelFor } from '../sockets/index.js';
 
 // ---------- Host-only (these run AFTER requireAuth, so req.user is set) ----------
 
@@ -23,6 +24,10 @@ export const list = async (req, res) => {
 // PATCH /api/rooms/:id/end
 export const end = async (req, res) => {
   const room = await endRoom(req.user._id, req.params.id);
+
+  // Tell every phone in the room that the session is over
+  getIO()?.to(channelFor(room.code)).emit('room:ended', { roomCode: room.code });
+
   res.json({ room });
 };
 

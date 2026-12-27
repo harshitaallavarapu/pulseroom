@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Link } from 'react-router';
 import { useRoomStore } from '../store/roomStore.js';
 
 // Shows ONE room. The parent passes it in:  <RoomCard room={room} />
@@ -37,7 +38,7 @@ export default function RoomCard({ room }) {
 
   const handleDelete = () => {
     // Deleting can't be undone, so ask first
-    if (!window.confirm(`Delete "${room.title}"? This can't be undone.`)) return;
+    if (!window.confirm(`Delete "${room.title}" and all its questions? This can't be undone.`)) return;
     run(() => deleteRoom(room._id));
   };
 
@@ -73,7 +74,15 @@ export default function RoomCard({ room }) {
         </button>
       </div>
 
-      {/* Actions */}
+      {/* Main action: manage the room's questions */}
+      <Link
+        to={`/rooms/${room._id}`}
+        className="block rounded-lg bg-violet-600 py-2 text-center text-sm font-medium hover:bg-violet-500"
+      >
+        {isLive ? 'Manage questions' : 'View questions'}
+      </Link>
+
+      {/* Other actions */}
       <div className="flex gap-2">
         {isLive && (
           <button

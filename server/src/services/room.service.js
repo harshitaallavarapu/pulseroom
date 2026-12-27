@@ -2,6 +2,7 @@ import mongoose from 'mongoose';
 import { Room } from '../models/Room.js';
 import { ApiError } from '../utils/ApiError.js';
 import { generateRoomCode } from '../utils/roomCode.js';
+import { Question } from '../models/Question.js';
 
 const MAX_CODE_ATTEMPTS = 5;
 
@@ -47,9 +48,9 @@ export const endRoom = async (hostId, roomId) => {
 
 export const deleteRoom = async (hostId, roomId) => {
   const room = await getOwnedRoom(hostId, roomId);
+  await Question.deleteMany({ room: room._id }); // remove its questions first (no orphans)
   await room.deleteOne();
 };
-
 
 // PUBLIC (no login): look up a room by its code for the audience.
 // Returns ONLY safe fields — never the host's email or ids.

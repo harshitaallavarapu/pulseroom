@@ -61,6 +61,11 @@ export default function RoomPage() {
       }));
     };
 
+    // NEW: the host ended the session → show the "ended" screen
+    const onRoomEnded = () => {
+      setState({ ...INITIAL, status: 'error', error: 'This session has ended' });
+    };
+
     // Connection dropped (e.g. phone Wi-Fi) → show "Reconnecting…"
     const onDisconnect = () => {
       setState((prev) => (prev.status === 'joined' ? { ...prev, status: 'reconnecting' } : prev));
@@ -72,6 +77,7 @@ export default function RoomPage() {
     socket.on('room:presence', onPresence);
     socket.on('question:created', onQuestionCreated);
     socket.on('question:updated', onQuestionUpdated);
+    socket.on('room:ended', onRoomEnded); // NEW
     socket.on('disconnect', onDisconnect);
 
     if (socket.connected) joinRoom();
@@ -83,6 +89,7 @@ export default function RoomPage() {
       socket.off('room:presence', onPresence);
       socket.off('question:created', onQuestionCreated);
       socket.off('question:updated', onQuestionUpdated);
+      socket.off('room:ended', onRoomEnded); // NEW
       socket.off('disconnect', onDisconnect);
       socket.disconnect();
     };
@@ -114,7 +121,7 @@ export default function RoomPage() {
     );
   }
 
-  // ---------- 2. Could not join ----------
+  // ---------- 2. Could not join (or the session ended) ----------
   if (state.status === 'error') {
     return (
       <main className="min-h-screen bg-slate-950 text-white flex items-center justify-center p-6">

@@ -6,6 +6,7 @@ import HomePage from './pages/HomePage.jsx';
 import RegisterPage from './pages/RegisterPage.jsx';
 import LoginPage from './pages/LoginPage.jsx';
 import DashboardPage from './pages/DashboardPage.jsx';
+import ManageRoomPage from './pages/ManageRoomPage.jsx';
 import JoinPage from './pages/JoinPage.jsx';
 import RoomPage from './pages/RoomPage.jsx';
 import NotFoundPage from './pages/NotFoundPage.jsx';
@@ -31,12 +32,13 @@ export const router = createBrowserRouter([
         element: <ProtectedRoute />,
         children: [
           { path: '/dashboard', element: <DashboardPage /> },
-          // Later: { path: '/rooms/:id', element: <ManageRoomPage /> },
+          { path: '/rooms/:id', element: <ManageRoomPage /> },
         ],
       },
 
-            { path: '/join', element: <JoinPage /> },
-       { path: '/room/:code', element: <RoomPage /> },
+      // Open to everyone (the audience needs no account)
+      { path: '/join', element: <JoinPage /> },
+      { path: '/room/:code', element: <RoomPage /> },
 
       // Must be LAST — catches every URL that didn't match above
       { path: '*', element: <NotFoundPage /> },
