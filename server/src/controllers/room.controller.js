@@ -1,6 +1,12 @@
-import { createRoom, listRoomsForHost, endRoom, deleteRoom } from '../services/room.service.js';
+import {
+  createRoom,
+  listRoomsForHost,
+  endRoom,
+  deleteRoom,
+  getRoomByCode,
+} from '../services/room.service.js';
 
-// All of these run AFTER requireAuth, so req.user is the logged-in host.
+// ---------- Host-only (these run AFTER requireAuth, so req.user is set) ----------
 
 // POST /api/rooms
 export const create = async (req, res) => {
@@ -24,4 +30,12 @@ export const end = async (req, res) => {
 export const remove = async (req, res) => {
   await deleteRoom(req.user._id, req.params.id);
   res.status(204).end();
+};
+
+// ---------- Public (no login) ----------
+
+// GET /api/join/:code — the audience looks up a room by its code
+export const getByCode = async (req, res) => {
+  const room = await getRoomByCode(req.params.code);
+  res.json({ room });
 };

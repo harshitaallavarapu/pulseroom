@@ -49,3 +49,28 @@ export const deleteRoom = async (hostId, roomId) => {
   const room = await getOwnedRoom(hostId, roomId);
   await room.deleteOne();
 };
+
+
+// PUBLIC (no login): look up a room by its code for the audience.
+// Returns ONLY safe fields — never the host's email or ids.
+export const getRoomByCode = async (rawCode) => {
+  const code = String(rawCode ?? '').trim().toUpperCase();
+
+  // Same format rule as room codes everywhere else
+  if (!/^[A-Z0-9]{4,8}$/.test(code)) {
+    throw new ApiError(404, 'Room not found');
+  }
+
+  // populate: swap the host's id for the host document — but load ONLY their name
+  const room = await Room.findOne({ code }).populate('host', 'name');
+  if (!room) {
+    throw new ApiError(404, 'Room not found');
+  }
+
+  return {
+    code: room.code,
+    title: room.title,
+    status: room.status,            // 'live' or 'ended' — the page shows a message if ended
+    hostName: room.host?.name ?? 'Host',
+  };
+};

@@ -6,6 +6,8 @@ import HomePage from './pages/HomePage.jsx';
 import RegisterPage from './pages/RegisterPage.jsx';
 import LoginPage from './pages/LoginPage.jsx';
 import DashboardPage from './pages/DashboardPage.jsx';
+import JoinPage from './pages/JoinPage.jsx';
+import RoomPage from './pages/RoomPage.jsx';
 import NotFoundPage from './pages/NotFoundPage.jsx';
 
 export const router = createBrowserRouter([
@@ -33,9 +35,8 @@ export const router = createBrowserRouter([
         ],
       },
 
-      // Coming later (open to everyone):
-      // { path: '/join', element: <JoinPage /> },
-      // { path: '/room/:code', element: <RoomPage /> },
+            { path: '/join', element: <JoinPage /> },
+       { path: '/room/:code', element: <RoomPage /> },
 
       // Must be LAST — catches every URL that didn't match above
       { path: '*', element: <NotFoundPage /> },

@@ -113,9 +113,9 @@ Open **http://localhost:5173** — the home page should show **API ✅** and **S
 | REST | `GET /api/rooms` | 🔒 List the logged-in host's rooms, newest first |
 | REST | `PATCH /api/rooms/:id/end` | 🔒 End a live room (owner only) |
 | REST | `DELETE /api/rooms/:id` | 🔒 Delete a room (owner only) |
-| Socket (client → server) | `room:join` | Join a room by code, e.g. `"XK42"` (with acknowledgement) |
+| REST | `GET /api/join/:code` | 🌍 Public: look up a room by code (title, status, host name only) |
+| Socket (client → server) | `room:join` | Join a **live** room by code, e.g. `"X4TXXB"` — checked against MongoDB, case-insensitive (with acknowledgement) |
 | Socket (server → client) | `room:presence` | Live participant count for a room |
-
 ## 📜 Scripts
 
 | Folder | Command | Purpose |
