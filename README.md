@@ -116,6 +116,10 @@ Open **http://localhost:5173** — the home page should show **API ✅** and **S
 | REST | `GET /api/join/:code` | 🌍 Public: look up a room by code (title, status, host name only) |
 | Socket (client → server) | `room:join` | Join a **live** room by code, e.g. `"X4TXXB"` — checked against MongoDB, case-insensitive (with acknowledgement) |
 | Socket (server → client) | `room:presence` | Live participant count for a room |
+| Socket (client → server) | `question:new` | Ask a question `{ text }` — validated, max 3 per minute per connection (with acknowledgement) |
+| Socket (client → server) | `question:vote` | Toggle an upvote `{ questionId }` — one vote per participant, atomic (with acknowledgement) |
+| Socket (server → client) | `question:created` | A new question was asked in the room |
+| Socket (server → client) | `question:updated` | A question's votes, status or pin changed |
 ## 📜 Scripts
 
 | Folder | Command | Purpose |
