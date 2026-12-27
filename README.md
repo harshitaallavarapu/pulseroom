@@ -109,6 +109,10 @@ Open **http://localhost:5173** — the home page should show **API ✅** and **S
 | REST | `POST /api/auth/login` | Log in with email + password (sets httpOnly cookie) |
 | REST | `POST /api/auth/logout` | Log out (clears the cookie) |
 | REST | `GET /api/auth/me` | 🔒 Return the logged-in host |
+| REST | `POST /api/rooms` | 🔒 Create a room (server generates a unique 6-character code) |
+| REST | `GET /api/rooms` | 🔒 List the logged-in host's rooms, newest first |
+| REST | `PATCH /api/rooms/:id/end` | 🔒 End a live room (owner only) |
+| REST | `DELETE /api/rooms/:id` | 🔒 Delete a room (owner only) |
 | Socket (client → server) | `room:join` | Join a room by code, e.g. `"XK42"` (with acknowledgement) |
 | Socket (server → client) | `room:presence` | Live participant count for a room |
 
