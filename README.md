@@ -113,6 +113,8 @@ Open **http://localhost:5173** — the home page should show **API ✅** and **S
 | REST | `GET /api/rooms` | 🔒 List the logged-in host's rooms, newest first |
 | REST | `PATCH /api/rooms/:id/end` | 🔒 End a live room (owner only) |
 | REST | `DELETE /api/rooms/:id` | 🔒 Delete a room (owner only) |
+| REST | `GET /api/rooms/:id/questions` | 🔒 All questions in a room, including hidden (owner only) |
+| REST | `PATCH /api/rooms/:id/questions/:questionId` | 🔒 Moderate a question: `{ status: visible/answered/hidden, pinned }` — broadcast live (owner only) |
 | REST | `GET /api/join/:code` | 🌍 Public: look up a room by code (title, status, host name only) |
 | Socket (client → server) | `room:join` | Join a **live** room by code, e.g. `"X4TXXB"` — checked against MongoDB, case-insensitive (with acknowledgement) |
 | Socket (server → client) | `room:presence` | Live participant count for a room |
@@ -120,6 +122,7 @@ Open **http://localhost:5173** — the home page should show **API ✅** and **S
 | Socket (client → server) | `question:vote` | Toggle an upvote `{ questionId }` — one vote per participant, atomic (with acknowledgement) |
 | Socket (server → client) | `question:created` | A new question was asked in the room |
 | Socket (server → client) | `question:updated` | A question's votes, status or pin changed |
+| Socket (server → client) | `room:ended` | The host ended the session — every phone shows "This session has ended" |
 ## 📜 Scripts
 
 | Folder | Command | Purpose |
