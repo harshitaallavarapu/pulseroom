@@ -3,6 +3,7 @@ import { Room } from '../models/Room.js';
 import { ApiError } from '../utils/ApiError.js';
 import { generateRoomCode } from '../utils/roomCode.js';
 import { Question } from '../models/Question.js';
+import { Poll } from '../models/Poll.js';
 
 const MAX_CODE_ATTEMPTS = 5;
 
@@ -48,7 +49,9 @@ export const endRoom = async (hostId, roomId) => {
 
 export const deleteRoom = async (hostId, roomId) => {
   const room = await getOwnedRoom(hostId, roomId);
-  await Question.deleteMany({ room: room._id }); // remove its questions first (no orphans)
+  // Remove everything that belongs to the room first (no orphans)
+  await Question.deleteMany({ room: room._id });
+  await Poll.deleteMany({ room: room._id });
   await room.deleteOne();
 };
 
